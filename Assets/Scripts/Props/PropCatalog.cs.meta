@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 0cddc8a22b3afbf47a4c11f2132e7744
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - natureMaterial: {instanceID: 0}
+  - rockMaterial: {instanceID: 0}
+  - buildingMaterial: {instanceID: 0}
+  - propMaterial: {instanceID: 0}
+  - placeholderMaterial: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

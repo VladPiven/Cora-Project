@@ -1,0 +1,663 @@
+/* ============================================================
+   Cora — світлий мінімалізм
+   Кольори винесені у змінні на .screen, щоб їх легко міняти.
+   Фон .panel змінюється з C# (WorldPanelController.SetEnvironmentTint),
+   тому тут він лише стартовий.
+   ============================================================ */
+
+.screen {
+    flex-grow: 1;
+    flex-direction: row;
+
+    --c-ink: #1F1F22;            /* основний текст, заливка слайдера */
+    --c-ink-2: #6E6E73;          /* значення, другорядний текст */
+    --c-ink-3: #A8A8AD;          /* підписи, мітка нуля */
+    --c-line: rgba(0, 0, 0, 0.07);
+    --c-track: #E4E4E1;
+    --c-thumb: #FFFFFF;
+    --c-danger: #B4442C;
+    --c-surface: rgba(0, 0, 0, 0.04);
+    --c-surface-hover: rgba(0, 0, 0, 0.075);
+    --c-surface-active: rgba(0, 0, 0, 0.11);
+}
+
+/* ---------- Панель ---------- */
+
+.panel {
+    width: 420px;
+    margin: 0;
+    padding: 36px 32px 28px 32px;
+    flex-direction: column;
+    background-color: rgba(249, 249, 247, 0.92);
+    border-width: 0;
+    border-right-width: 1px;
+    border-color: rgba(0, 0, 0, 0.06);
+    border-radius: 0;
+}
+
+.panel__header {
+    margin-bottom: 32px;
+}
+
+.panel .panel__title {
+    font-size: 22px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    color: var(--c-ink);
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Осі ---------- */
+
+.axes {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 120px;
+}
+
+/* 10 слайдерів + кнопки можуть не влізти на низькому екрані — тоді список осей прокручується. */
+.axes .unity-scroll-view__content-container {
+    padding-right: 4px;
+}
+
+/* Заглушки (поки ні на що не впливають) — трохи притлумлені. */
+.axis--stub {
+    opacity: 0.6;
+}
+
+.axis--stub:hover {
+    opacity: 0.85;
+}
+
+.axis {
+    margin-bottom: 24px;
+}
+
+.axis__title {
+    flex-direction: row;
+    align-items: center;
+}
+
+.axis__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.axis .axis__name {
+    font-size: 13px;
+    color: var(--c-ink);
+    margin: 0;
+    padding: 0;
+}
+
+.axis .axis__name-local {
+    font-size: 13px;
+    color: var(--c-ink-3);
+    margin: 0 0 0 6px;
+    padding: 0;
+}
+
+.axis .axis__value {
+    font-size: 13px;
+    color: var(--c-ink-2);
+    -unity-text-align: middle-right;
+    min-width: 48px;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Слайдер (перевизначення вбудованого Slider; той самий вигляд і для Seed) ---------- */
+
+.axis .axis__slider,
+.seed-row .seed-row__slider {
+    height: 20px;
+    min-height: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.axis .axis__slider .unity-base-slider__input,
+.seed-row .seed-row__slider .unity-base-slider__input {
+    margin: 0;
+    padding: 0;
+}
+
+.axis .axis__slider .unity-base-slider__drag-container,
+.seed-row .seed-row__slider .unity-base-slider__drag-container {
+    height: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Трек вкорочено на пів-повзунка з кожного боку, щоб центр повзунка точно збігався з краєм заливки */
+.axis .axis__slider .unity-base-slider__tracker,
+.seed-row .seed-row__slider .unity-base-slider__tracker {
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    right: 8px;
+    height: 4px;
+    margin: -2px 0 0 0;
+    border-width: 0;
+    border-radius: 2px;
+    background-color: var(--c-track);
+}
+
+.axis .axis__slider .unity-base-slider__dragger,
+.seed-row .seed-row__slider .unity-base-slider__dragger {
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 0;
+    border-width: 1.5px;
+    border-radius: 8px;
+    border-color: var(--c-ink);
+    background-color: var(--c-thumb);
+    transition-property: scale;
+    transition-duration: 0.12s;
+}
+
+.axis .axis__slider:hover .unity-base-slider__dragger,
+.seed-row .seed-row__slider:hover .unity-base-slider__dragger {
+    scale: 1.15 1.15;
+}
+
+.axis .axis__slider:focus .unity-base-slider__dragger,
+.axis .axis__slider:hover .unity-base-slider__dragger,
+.seed-row .seed-row__slider:focus .unity-base-slider__dragger,
+.seed-row .seed-row__slider:hover .unity-base-slider__dragger {
+    border-color: var(--c-ink);
+    background-color: var(--c-thumb);
+}
+
+.axis .axis__slider .unity-base-slider__dragger-border,
+.seed-row .seed-row__slider .unity-base-slider__dragger-border {
+    visibility: hidden;
+}
+
+/* Створюються з C# всередині трека */
+.axis__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    border-radius: 2px;
+    background-color: var(--c-ink);
+}
+
+.axis__zero-tick {
+    position: absolute;
+    left: 50%;
+    top: -3px;
+    width: 1px;
+    height: 10px;
+    margin-left: -0.5px;
+    background-color: var(--c-ink-3);
+}
+
+/* ---------- Seed ---------- */
+
+.seed-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top-width: 1px;
+    border-color: var(--c-line);
+}
+
+.seed-row .seed-row__label {
+    font-size: 13px;
+    color: var(--c-ink);
+    margin: 0;
+    padding: 0;
+}
+
+.seed-row .seed-row__field {
+    width: 84px;
+    margin: 0;
+}
+
+/* Джог Seed між підписом і полем: точка в центрі; відвів вправо — seed росте, вліво — спадає,
+   чим далі — тим швидше; відпустив — точка повертається в центр */
+.seed-row .seed-row__slider {
+    flex-grow: 1;
+    margin: 0 12px 0 16px;
+}
+
+.seed-row .seed-row__field .unity-base-text-field__input {
+    height: 28px;
+    padding: 0 10px;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: var(--c-surface);
+    color: var(--c-ink);
+    font-size: 13px;
+    -unity-text-align: middle-right;
+}
+
+.seed-row .seed-row__field:hover .unity-base-text-field__input {
+    background-color: var(--c-surface-hover);
+}
+
+.seed-row .seed-row__field:focus .unity-base-text-field__input {
+    background-color: var(--c-surface-hover);
+    border-width: 0;
+}
+
+/* ---------- Кнопки ---------- */
+
+.actions {
+    flex-direction: row;
+    margin: 16px -4px 0 -4px;
+}
+
+.panel .btn,
+.modal .btn {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 34px;
+    margin: 0 4px;
+    padding: 0 12px;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: var(--c-surface);
+    color: var(--c-ink);
+    font-size: 12px;
+    -unity-font-style: normal;
+    transition-property: background-color;
+    transition-duration: 0.12s;
+}
+
+.panel .btn:hover,
+.modal .btn:hover {
+    background-color: var(--c-surface-hover);
+}
+
+.panel .btn:active,
+.modal .btn:active {
+    background-color: var(--c-surface-active);
+}
+
+.panel .btn--danger {
+    color: var(--c-danger);
+}
+
+/* ---------- Copy / Paste / Save / Load + Random ---------- */
+
+.actions__grid {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.actions__row {
+    flex-direction: row;
+    margin-bottom: 8px;
+}
+
+.actions__row--last {
+    margin-bottom: 0;
+}
+
+/* Random — висока кнопка на дві клітинки праворуч. */
+.panel .btn--random {
+    flex-grow: 0;
+    flex-basis: auto;
+    width: 96px;
+    height: 76px;
+    margin: 0 4px;
+    -unity-font-style: bold;
+}
+
+/* Повідомлення під кнопками: успіх / попередження / помилка; ховається саме. */
+.actions-message {
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background-color: var(--c-surface);
+    display: none;
+}
+
+.actions-message--visible {
+    display: flex;
+}
+
+.actions-message--error {
+    background-color: rgba(180, 68, 44, 0.12);
+}
+
+.actions-message__text {
+    font-size: 12px;
+    color: var(--c-ink);
+    white-space: normal;
+}
+
+.actions-message--error .actions-message__text {
+    color: var(--c-danger);
+}
+
+.actions-message__text--local {
+    color: var(--c-ink-2);
+    margin-top: 2px;
+}
+
+/* ---------- Рядок Reset + галочка ---------- */
+
+.reset-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top-width: 1px;
+    border-color: var(--c-line);
+}
+
+.confirm-toggle {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 1;
+}
+
+.confirm-toggle .confirm-toggle__box {
+    margin: 0 10px 0 0;
+    padding: 0;
+}
+
+.confirm-toggle .confirm-toggle__box .unity-toggle__input {
+    margin: 0;
+    padding: 0;
+}
+
+.confirm-toggle .confirm-toggle__box .unity-toggle__checkmark {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border-width: 1.5px;
+    border-radius: 5px;
+    border-color: var(--c-ink-3);
+    background-color: rgba(255, 255, 255, 0.6);
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0);
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.confirm-toggle .confirm-toggle__box:hover .unity-toggle__checkmark {
+    border-color: var(--c-ink-2);
+}
+
+.confirm-toggle .confirm-toggle__box:checked .unity-toggle__checkmark {
+    border-color: var(--c-ink);
+    background-color: var(--c-ink);
+    -unity-background-image-tint-color: #FFFFFF;
+}
+
+.confirm-toggle__text {
+    flex-direction: column;
+}
+
+.confirm-toggle .confirm-toggle__label {
+    font-size: 12px;
+    color: var(--c-ink);
+    margin: 0;
+    padding: 0;
+}
+
+.confirm-toggle .confirm-toggle__label-local {
+    font-size: 11px;
+    color: var(--c-ink-3);
+    margin: 1px 0 0 0;
+    padding: 0;
+}
+
+.panel .btn--reset {
+    flex-grow: 0;
+    flex-basis: auto;
+    width: 110px;
+    margin: 0;
+}
+
+/* ---------- Модальне вікно ---------- */
+
+.modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(20, 20, 22, 0.35);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.16s;
+}
+
+.modal--open {
+    opacity: 1;
+}
+
+.modal__card {
+    width: 440px;
+    padding: 28px 28px 22px 28px;
+    border-radius: 16px;
+    background-color: rgb(250, 250, 248);
+    scale: 0.96 0.96;
+    transition-property: scale;
+    transition-duration: 0.16s;
+}
+
+.modal--open .modal__card {
+    scale: 1 1;
+}
+
+.modal .modal__title {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: var(--c-ink);
+    margin: 0;
+    padding: 0;
+}
+
+.modal .modal__title-local {
+    font-size: 13px;
+    color: var(--c-ink-3);
+    margin: 2px 0 16px 0;
+    padding: 0;
+}
+
+.modal .modal__text {
+    font-size: 13px;
+    color: var(--c-ink-2);
+    white-space: normal;
+    margin: 0;
+    padding: 0;
+}
+
+.modal .modal__text--local {
+    font-size: 12px;
+    color: var(--c-ink-3);
+    margin-top: 6px;
+}
+
+.modal__actions {
+    flex-direction: row;
+    margin: 24px -4px 0 -4px;
+}
+
+.modal .btn--danger-solid {
+    background-color: var(--c-danger);
+    color: #FFFFFF;
+}
+
+.modal .btn--danger-solid:hover {
+    background-color: #9E3A25;
+}
+
+.modal .btn--danger-solid:active {
+    background-color: #872F1D;
+}
+
+/* ---------- Права зона та рядок стану ---------- */
+
+.viewport {
+    flex-grow: 1;
+    align-items: flex-end;
+    padding: 24px 28px;
+}
+
+.status {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 14px;
+    background-color: rgba(250, 250, 248, 0.75);
+}
+
+.status .status__item {
+    font-size: 12px;
+    color: var(--c-ink);
+    margin: 0;
+    padding: 0;
+}
+
+.status .status__item--muted {
+    color: var(--c-ink-2);
+    margin-left: 12px;
+}
+
+/* ---------- Нижній ряд справа: годинник, компас, «Струс», знімок ---------- */
+
+.bottom-bar {
+    position: absolute;
+    right: 28px;
+    bottom: 28px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.dial {
+    width: 68px;
+    height: 68px;
+    margin-right: 12px;
+    border-radius: 34px;
+    transition-property: scale;
+    transition-duration: 0.15s;
+}
+
+.dial:hover {
+    scale: 1.05 1.05;
+}
+
+.dial--pressed {
+    scale: 0.96 0.96;
+}
+
+.shot-btn {
+    width: 68px;
+    height: 68px;
+    margin: 0 0 0 12px;
+    padding: 0;
+    border-radius: 34px;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0.08);
+    background-color: rgba(250, 250, 248, 0.85);
+    align-items: center;
+    justify-content: center;
+    transition-property: scale, background-color;
+    transition-duration: 0.15s, 0.25s;
+}
+
+.shot-btn:hover {
+    background-color: rgba(255, 255, 255, 0.96);
+    scale: 1.05 1.05;
+}
+
+.shot-btn:active {
+    scale: 0.94 0.94;
+}
+
+.shot-btn .shot-btn__icon {
+    width: 32px;
+    height: 25px;
+}
+
+.shot-toast {
+    position: absolute;
+    right: 28px;
+    bottom: 108px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background-color: rgba(250, 250, 248, 0.9);
+    color: var(--c-ink);
+    font-size: 12px;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+}
+
+.shot-toast--visible {
+    opacity: 1;
+}
+
+/* ---------- Кнопка «Струс» (погода): кругла, у нижньому ряді ---------- */
+
+.shake-btn {
+    width: 68px;
+    height: 68px;
+    margin: 0;
+    padding: 0;
+    border-radius: 34px;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0.08);
+    background-color: rgba(250, 250, 248, 0.85);
+    align-items: center;
+    justify-content: center;
+    transition-property: scale, background-color;
+    transition-duration: 0.15s, 0.25s;
+}
+
+.shake-btn:hover {
+    background-color: rgba(255, 255, 255, 0.96);
+    scale: 1.05 1.05;
+}
+
+.shake-btn:active {
+    scale: 0.94 0.94;
+}
+
+.shake-btn--active,
+.shake-btn--active:hover {
+    background-color: var(--c-ink);
+    border-color: var(--c-ink);
+}
+
+.shake-btn .shake-btn__label {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: var(--c-ink);
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+}
+
+.shake-btn .shake-btn__label-local {
+    font-size: 10px;
+    color: var(--c-ink-2);
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+}
+
+.shake-btn--active .shake-btn__label {
+    color: #FFFFFF;
+}
+
+.shake-btn--active .shake-btn__label-local {
+    color: rgba(255, 255, 255, 0.7);
+}

@@ -1,0 +1,200 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="CoraMain.uss" />
+
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+
+        <!-- Ліва панель: на всю висоту, без відступів -->
+        <ui:VisualElement name="control-panel" class="panel">
+
+            <ui:VisualElement class="panel__header">
+                <ui:Label text="Cora" class="panel__title" />
+            </ui:VisualElement>
+
+            <ui:ScrollView name="axes" class="axes" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
+
+                <ui:VisualElement name="axis-size" class="axis">
+                    <ui:VisualElement class="axis__header">
+                        <ui:VisualElement class="axis__title">
+                            <ui:Label text="Size" class="axis__name" />
+                            <ui:Label text="— Розмір" class="axis__name-local" />
+                        </ui:VisualElement>
+                        <ui:Label text="40 × 40 m" class="axis__value" />
+                    </ui:VisualElement>
+                    <ui:Slider low-value="-1" high-value="1" value="0" class="axis__slider" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="axis-verticality" class="axis">
+                    <ui:VisualElement class="axis__header">
+                        <ui:VisualElement class="axis__title">
+                            <ui:Label text="Verticality" class="axis__name" />
+                            <ui:Label text="— Висота" class="axis__name-local" />
+                        </ui:VisualElement>
+                        <ui:Label text="+0.00" class="axis__value" />
+                    </ui:VisualElement>
+                    <ui:Slider low-value="-1" high-value="1" value="0" class="axis__slider" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="axis-anomaly" class="axis" tooltip="Surface look against the true climate: −1 mirrors temperature, +1 mirrors humidity / Вигляд поверхні проти справжнього клімату: −1 дзеркалить температуру, +1 — вологість">
+                    <ui:VisualElement class="axis__header">
+                        <ui:VisualElement class="axis__title">
+                            <ui:Label text="Anomaly" class="axis__name" />
+                            <ui:Label text="— Аномалія" class="axis__name-local" />
+                        </ui:VisualElement>
+                        <ui:Label text="+0.00" class="axis__value" />
+                    </ui:VisualElement>
+                    <ui:Slider low-value="-1" high-value="1" value="0" class="axis__slider" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="axis-climate" class="axis">
+                    <ui:VisualElement class="axis__header">
+                        <ui:VisualElement class="axis__title">
+                            <ui:Label text="Climate" class="axis__name" />
+                            <ui:Label text="— Клімат" class="axis__name-local" />
+                        </ui:VisualElement>
+                        <ui:Label text="+0.00" class="axis__value" />
+                    </ui:VisualElement>
+                    <ui:Slider low-value="-1" high-value="1" value="0" class="axis__slider" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="axis-terrain" class="axis">
+                    <ui:VisualElement class="axis__header">
+                        <ui:VisualElement class="axis__title">
+                            <ui:Label text="Terrain" class="axis__name" />
+                            <ui:Label text="— Рельєф" class="axis__name-local" />
+                        </ui:VisualElement>
+                        <ui:Label text="+0.00" class="axis__value" />
+                    </ui:VisualElement>
+                    <ui:Slider low-value="-1" high-value="1" value="0" class="axis__slider" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="axis-humidity" class="axis">
+                    <ui:VisualElement class="axis__header">
+                        <ui:VisualElement class="axis__title">
+                            <ui:Label text="Humidity" class="axis__name" />
+                            <ui:Label text="— Вологість" class="axis__name-local" />
+                        </ui:VisualElement>
+                        <ui:Label text="+0.00" class="axis__value" />
+                    </ui:VisualElement>
+                    <ui:Slider low-value="-1" high-value="1" value="0" class="axis__slider" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="axis-sealevel" class="axis">
+                    <ui:VisualElement class="axis__header">
+                        <ui:VisualElement class="axis__title">
+                            <ui:Label text="Sea level" class="axis__name" />
+                            <ui:Label text="— Рівень моря" class="axis__name-local" />
+                        </ui:VisualElement>
+                        <ui:Label text="+0.00" class="axis__value" />
+                    </ui:VisualElement>
+                    <ui:Slider low-value="-1" high-value="1" value="0" class="axis__slider" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="axis-nature" class="axis">
+                    <ui:VisualElement class="axis__header">
+                        <ui:VisualElement class="axis__title">
+                            <ui:Label text="Nature" class="axis__name" />
+                            <ui:Label text="— Природа" class="axis__name-local" />
+                        </ui:VisualElement>
+                        <ui:Label text="+0.00" class="axis__value" />
+                    </ui:VisualElement>
+                    <ui:Slider low-value="-1" high-value="1" value="0" class="axis__slider" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="axis-population" class="axis">
+                    <ui:VisualElement class="axis__header">
+                        <ui:VisualElement class="axis__title">
+                            <ui:Label text="Population" class="axis__name" />
+                            <ui:Label text="— Заселеність" class="axis__name-local" />
+                        </ui:VisualElement>
+                        <ui:Label text="+0.00" class="axis__value" />
+                    </ui:VisualElement>
+                    <ui:Slider low-value="-1" high-value="1" value="0" class="axis__slider" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="axis-weather" class="axis" tooltip="Calm and fog (−1) … clear (0) … storm (+1): rain, snow, sand or ash by climate and height / Штиль і туман (−1) … ясно (0) … буря (+1): дощ, сніг, пісок чи попіл — за кліматом і висотою">
+                    <ui:VisualElement class="axis__header">
+                        <ui:VisualElement class="axis__title">
+                            <ui:Label text="Weather" class="axis__name" />
+                            <ui:Label text="— Погода" class="axis__name-local" />
+                        </ui:VisualElement>
+                        <ui:Label text="+0.00" class="axis__value" />
+                    </ui:VisualElement>
+                    <ui:Slider low-value="-1" high-value="1" value="0" class="axis__slider" />
+                </ui:VisualElement>
+
+            </ui:ScrollView>
+
+            <ui:VisualElement class="seed-row">
+                <ui:Label text="Seed" class="seed-row__label" />
+                <ui:Slider name="seed-slider" low-value="-1" high-value="1" value="0" class="seed-row__slider" />
+                <ui:IntegerField name="seed-field" value="0" is-delayed="true" class="seed-row__field" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="actions">
+                <ui:VisualElement class="actions__grid">
+                    <ui:VisualElement class="actions__row">
+                        <ui:Button name="btn-copy" text="Copy" tooltip="Copy all parameters as text / Скопіювати всі параметри текстом" class="btn" />
+                        <ui:Button name="btn-paste" text="Paste" tooltip="Apply parameters from the clipboard / Застосувати параметри з буфера" class="btn" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="actions__row actions__row--last">
+                        <ui:Button name="btn-save" text="Save" tooltip="Save to a file / Зберегти у файл" class="btn" />
+                        <ui:Button name="btn-load" text="Load" tooltip="Load from a file / Завантажити з файлу" class="btn" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="btn-random" text="Random" tooltip="Random values for every slider except Seed and arena size / Випадкові значення всіх слайдерів, крім Seed і розміру арени" class="btn btn--random" />
+            </ui:VisualElement>
+            <ui:VisualElement name="actions-message" class="actions-message">
+                <ui:Label name="actions-message-text" class="actions-message__text" />
+                <ui:Label name="actions-message-local" class="actions-message__text actions-message__text--local" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="reset-row">
+                <ui:VisualElement class="confirm-toggle">
+                    <ui:Toggle name="toggle-confirm" value="true" class="confirm-toggle__box" />
+                    <ui:VisualElement name="toggle-confirm-text" class="confirm-toggle__text">
+                        <ui:Label text="Ask to confirm" class="confirm-toggle__label" picking-mode="Ignore" />
+                        <ui:Label text="Питати підтвердження" class="confirm-toggle__label-local" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="btn-reset" text="Reset" class="btn btn--danger btn--reset" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Права частина: прозора, крізь неї видно діораму -->
+        <ui:VisualElement name="viewport" class="viewport" picking-mode="Ignore">
+            <ui:VisualElement class="status" picking-mode="Ignore">
+                <ui:Label name="status-seed" text="Seed 0" class="status__item" picking-mode="Ignore" />
+                <ui:Label name="status-vector" text="[+0.00, +0.00, +0.00, +0.00, +0.00, +0.00, +0.00]" class="status__item status__item--muted" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <!-- Нижній ряд справа: годинник і компас (ручні зміни поверх автоматичних; клік — назад до авто), струс, знімок -->
+            <ui:VisualElement name="bottom-bar" class="bottom-bar" picking-mode="Ignore">
+                <ui:VisualElement name="dial-time" class="dial" tooltip="Time of day — drag to set, click to return to automatic / Час доби — потягни, щоб задати; клік — назад до автоматичного" />
+                <ui:VisualElement name="dial-sun" class="dial" tooltip="Sun direction — drag to set, click to return to automatic / Напрям сонця — потягни, щоб задати; клік — назад до автоматичного" />
+                <!-- Струс: буря на кілька секунд — лише видима погода (опади, вітер, хвилі, туман); сніг, калюжі й вода — за повзунком -->
+                <ui:Button name="btn-shake" tooltip="Shake — a storm for a few seconds (only what you see in the air and on the water) / Струсонути — буря на кілька секунд (лише видима погода; сніг, калюжі й рівень води лишаються за повзунком)" class="shake-btn">
+                    <ui:Label text="Shake" class="shake-btn__label" picking-mode="Ignore" />
+                    <ui:Label text="Струс" class="shake-btn__label-local" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="btn-shot" tooltip="Screenshot — saved to Pictures/Cora / Знімок — зберігається в Зображення/Cora" class="shot-btn">
+                    <ui:VisualElement name="shot-icon" class="shot-btn__icon" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:Label name="shot-toast" text="" class="shot-toast" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Модальне вікно підтвердження скидання (поверх усього, приховане за замовчуванням) -->
+        <ui:VisualElement name="reset-modal" class="modal">
+            <ui:VisualElement class="modal__card">
+                <ui:Label text="Reset world?" class="modal__title" />
+                <ui:Label text="Скинути світ?" class="modal__title-local" />
+                <ui:Label text="All sliders will smoothly return to 0 — neutral balance, 40 × 40 m arena. The seed stays the same." class="modal__text" />
+                <ui:Label text="Усі слайдери плавно повернуться в 0 — нейтральний баланс, арена 40 × 40 м. Seed не зміниться." class="modal__text modal__text--local" />
+                <ui:VisualElement class="modal__actions">
+                    <ui:Button name="modal-cancel" text="Cancel" class="btn modal__btn" />
+                    <ui:Button name="modal-confirm" text="Reset" class="btn modal__btn btn--danger-solid" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

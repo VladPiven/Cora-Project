@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 596238316c395834faa07fc9ae60b097, type: 3}
+  m_Name: CoraPalette
+  m_EditorClassIdentifier: Assembly-CSharp::Cora.Surface.SurfacePalette
+  ground:
+    diffuse: {fileID: 0}
+    roughnessMap: {fileID: 0}
+    tiling: 4
+    roughness: 1
+    transitionContrast: 1
+  rock:
+    diffuse: {fileID: 0}
+    roughnessMap: {fileID: 0}
+    tiling: 6
+    roughness: 0.95
+    transitionContrast: 1
+  soil:
+    diffuse: {fileID: 0}
+    roughnessMap: {fileID: 0}
+    tiling: 3
+    roughness: 1
+    transitionContrast: 1
+  sand:
+    diffuse: {fileID: 0}
+    roughnessMap: {fileID: 0}
+    tiling: 3
+    roughness: 1
+    transitionContrast: 1
+  snow:
+    diffuse: {fileID: 0}
+    roughnessMap: {fileID: 0}
+    tiling: 5
+    roughness: 0.85
+    transitionContrast: 1
+  ice:
+    diffuse: {fileID: 0}
+    roughnessMap: {fileID: 0}
+    tiling: 6
+    roughness: 0.35
+    transitionContrast: 1
+  lava:
+    diffuse: {fileID: 0}
+    roughnessMap: {fileID: 0}
+    tiling: 4
+    roughness: 0.9
+    transitionContrast: 1
+  tilingFollowsArena: 1
+  grassTemperate: {r: 0.6160871, g: 0.69803923, b: 0.38039216, a: 1}
+  grassCold: {r: 0.58, g: 0.6, b: 0.44, a: 1}
+  grassTropic: {r: 0.29803923, g: 0.6392157, b: 0.36825788, a: 1}
+  grassDry: {r: 0.8, g: 0.72, b: 0.44, a: 1}
+  rockColor: {r: 0.64, g: 0.6, b: 0.56, a: 1}
+  rockWarm: {r: 0.78, g: 0.55, b: 0.4, a: 1}
+  rockVolcanic: {r: 0.24, g: 0.22, b: 0.24, a: 1}
+  soilLight: {r: 0.58, g: 0.43, b: 0.31, a: 1}
+  soilDark: {r: 0.38, g: 0.28, b: 0.22, a: 1}
+  strataPerMeter: 0.9
+  snowColor: {r: 0.95, g: 0.97, b: 1, a: 1}
+  iceColor: {r: 0.7, g: 0.88, b: 0.96, a: 1}
+  iceDeep: {r: 0.36, g: 0.62, b: 0.84, a: 1}
+  sandColor: {r: 0.92, g: 0.78, b: 0.52, a: 1}
+  sandShade: {r: 0.82, g: 0.62, b: 0.4, a: 1}
+  lavaCrust: {r: 0.16, g: 0.1, b: 0.09, a: 1}
+  lavaGlow: {r: 3, g: 1, b: 0.25, a: 1}
+  underwaterTint: {r: 0.2, g: 0.45, b: 0.55, a: 1}
+  puddleTint: {r: 0.35, g: 0.45, b: 0.55, a: 1}
+  shadowTint: {r: 0.42, g: 0.4, b: 0.58, a: 1}
+  aoStrength: 0.85
